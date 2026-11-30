@@ -119,6 +119,12 @@ bindsym --locked XF86AudioPrev exec ~/.config/sway/osd media previous
 bindsym --locked XF86MonBrightnessUp exec ~/.config/sway/osd brightness up
 bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/osd brightness down
 
+### Mirroring
+# Toggle showing the laptop panel fullscreen on the external screen.
+bindsym $mod+p exec pkill -x wl-mirror || wl-mirror --fullscreen-output DP-1 eDP-1
+# Don't lock or blank while mirroring.
+for_window [app_id="^at.yrlf.wl_mirror$"] inhibit_idle visible
+
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod normal
 
