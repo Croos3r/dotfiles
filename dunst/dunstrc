@@ -5,13 +5,13 @@
 
 [global]
     ### Geometry
-    origin = top-center
-    offset = (0, 24)
-    width = (300, 420)
-    height = (0, 220)
+    origin = top-right
+    offset = (12, 12)
+    width = (300, 340)
+    height = (0, 120)
     # Space between stacked notifications (replaces the separator line)
     gap_size = 8
-    notification_limit = 5
+    notification_limit = 3
 
     ### Box
     padding = 12
@@ -20,7 +20,7 @@
     frame_width = 2
     corner_radius = 12
     # Wayland has no compositor transparency; use an alpha channel instead
-    background = "#1e1e2ef2"
+    background = "#1e1e2ecc"
     separator_color = frame
 
     ### Progress bar (volume / brightness / downloads)
@@ -29,10 +29,10 @@
     progress_bar_frame_width = 0
     progress_bar_corner_radius = 4
     progress_bar_min_width = 150
-    progress_bar_max_width = 392
+    progress_bar_max_width = 312
 
     ### Text
-    font = JetBrainsMono Nerd Font 11
+    font = JetBrainsMono Nerd Font 10
     line_height = 2
     markup = full
     # Bold summary, softer body
@@ -52,7 +52,7 @@
     icon_theme = "Papirus-Dark"
     icon_position = left
     min_icon_size = 32
-    max_icon_size = 48
+    max_icon_size = 32
     icon_corner_radius = 8
 
     ### Behaviour
@@ -65,19 +65,26 @@
     foreground = "#cdd6f4"
     frame_color = "#45475a"
     highlight = "#6c7086"
-    timeout = 4
+    timeout = 3
 
 [urgency_normal]
     foreground = "#cdd6f4"
     frame_color = "#89b4fa"
     highlight = "#89b4fa, #b4befe"
-    timeout = 7
+    timeout = 5
 
 [urgency_critical]
     foreground = "#cdd6f4"
     frame_color = "#f38ba8"
     highlight = "#f38ba8"
     timeout = 0
+
+# Brave asks for 25s per notification; use the normal delay instead.
+# Critical ones are left alone and stay until closed.
+[brave_timeout]
+    appname = Brave
+    msg_urgency = normal
+    override_dbus_timeout = 5
 
 # Volume / brightness from ~/.config/sway/osd: compact, one line plus the
 # progress bar, and kept out of the history.
