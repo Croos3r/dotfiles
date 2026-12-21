@@ -47,10 +47,9 @@ client.background       $base
 seat seat0 xcursor_theme catppuccin-mocha-dark-cursors 24
 
 ### Outputs
-# Laptop panel on the left, external screen on the right (was: xrandr --left-of).
+# Laptop panel on the left. External screens are placed by kanshi (~/.config/kanshi/config).
 # eDP-1 is 2880x1920 @ 1.5 scale → 1920 logical px wide.
 output eDP-1 scale 1.5 pos 0 0
-output HDMI-A-1 pos 1920 0
 
 # Wallpapers (was: feh --bg-scale). Solid fallback until the images exist.
 output * bg $crust solid_color
@@ -89,6 +88,8 @@ bindsym $mod+Ctrl+a     exec ~/.config/sway/mouse-sens accel
 exec dbus-update-activation-environment --systemd XDG_SESSION_TYPE=wayland
 exec foot --server
 exec autotiling
+# Output layouts when screens are plugged in or removed.
+exec kanshi
 # Notifications and their panel. To go back to dunst: `exec dunst`.
 exec swaync
 # Low/critical battery and plug/unplug notifications (thresholds: /etc/UPower/UPower.conf).
