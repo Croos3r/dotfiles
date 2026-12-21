@@ -14,6 +14,7 @@
     "custom/crypto",
     "battery",
     "pulseaudio",
+    "backlight",
     "sway/language",
     "clock",
     "custom/notification",
@@ -30,9 +31,21 @@
   },
 
   "pulseaudio": {
-    "format": "<span color='#89b4fa'>VOL</span> {volume}%",
-    "format-muted": "muted",
+    "format": "<span color='#89b4fa'>{icon}</span> {volume}%",
+    "format-muted": "<span color='#89b4fa'>󰝟</span> muted",
+    "format-icons": {
+      "headphone": "󰋋",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
     "on-click": "amixer -q sset Master,0 toggle"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "<span color='#89b4fa'>{icon}</span> {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "scroll-step": 5,
+    "tooltip": false
   },
 
   "clock": {
@@ -47,11 +60,11 @@
     "adapter": "ACAD",
     "interval": 5,
     "states": { "warning": 20, "critical": 10 },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-full": "Fully charged",
-    "format-critical": "BATTERY LOW @ {capacity}% ",
-    "format-icons": ["", "", "", "", ""]
+    "format": "<span color='#89b4fa'>{icon}</span> {capacity}%",
+    "format-charging": "<span color='#89b4fa'>󰂄</span> {capacity}%",
+    "format-full": "<span color='#89b4fa'>󰁹</span> Fully charged",
+    "format-critical": "󰂃 BATTERY LOW @ {capacity}%",
+    "format-icons": ["󰁻", "󰁽", "󰁿", "󰂁", "󰁹"]
   },
 
   "tray": {
