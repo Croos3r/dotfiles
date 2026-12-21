@@ -89,7 +89,8 @@ bindsym $mod+Ctrl+a     exec ~/.config/sway/mouse-sens accel
 exec dbus-update-activation-environment --systemd XDG_SESSION_TYPE=wayland
 exec foot --server
 exec autotiling
-exec dunst
+# Notifications and their panel. To go back to dunst: `exec dunst`.
+exec swaync
 # Low/critical battery and plug/unplug notifications (thresholds: /etc/UPower/UPower.conf).
 exec poweralertd -s
 exec nm-applet --indicator
@@ -285,6 +286,8 @@ bindsym $mod+Shift+Return exec brave-browser
 bindsym $mod+comma exec rofimoji
 bindsym $mod+Shift+question exec rofi -show filebrowser
 bindsym $mod+n exec nautilus
+# Notification panel (Escape closes it)
+bindsym $mod+Shift+n exec swaync-client -t -sw
 
 ## Screenshots
 bindsym $mod+Print exec flameshot gui

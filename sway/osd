@@ -1,6 +1,6 @@
 #!/bin/sh
 # Change volume or screen brightness and show the new level in a notification.
-# Each kind reuses one notification (dunst stack tag), so holding a key
+# Each kind reuses one notification (the synchronous hint), so holding a key
 # updates it in place instead of stacking new ones.
 # Usage: osd volume up|down|mute
 #        osd brightness up|down
@@ -12,7 +12,7 @@ BRIGHTNESS_MIN=1   # percent, never fully black
 
 notify() { # tag summary percent icon
   notify-send -a osd -t 1500 -i "$4" \
-    -h "string:x-dunst-stack-tag:$1" -h "int:value:$3" "$2" "$3%"
+    -h "string:x-canonical-private-synchronous:$1" -h "int:value:$3" "$2" "$3%"
 }
 
 volume() {
@@ -55,7 +55,7 @@ brightness() {
   notify brightness "Brightness" "$pct" display-brightness
 }
 
-# Escape text for dunst's markup (titles often contain & < >)
+# Escape text for notification markup (titles often contain & < >)
 escape() {
   printf '%s' "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
 }
@@ -78,7 +78,7 @@ art() {
 media() {
   if ! playerctl status >/dev/null 2>&1; then
     notify-send -a osd-media -t 1500 -i media-playback-stop \
-      -h string:x-dunst-stack-tag:media "No media player"
+      -h string:x-canonical-private-synchronous:media "No media player"
     return
   fi
   # The player updates asynchronously: wait (up to ~1s) for the change to land
@@ -107,7 +107,7 @@ media() {
   esac
   icon=$(art "$(playerctl metadata mpris:artUrl 2>/dev/null)")
   notify-send -a osd-media -t 2500 -i "${icon:-$fallback}" \
-    -h string:x-dunst-stack-tag:media \
+    -h string:x-canonical-private-synchronous:media \
     "$glyph  $(escape "${title:-Unknown track}")" \
     "$(escape "${artist:-$player}")"
 }

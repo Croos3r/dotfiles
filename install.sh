@@ -13,13 +13,13 @@ BACKUP="$HOME/.config-backup/$(date +%Y%m%d-%H%M%S)"
 
 LINKS=(
     bat btop dunst fish flameshot foot gh git lazygit nvim opencode oxker rofi
-    starship.toml sway swaylock terminator tmux tree-sitter waybar
+    starship.toml sway swaylock swaync terminator tmux tree-sitter waybar
 )
 
 PACKAGES=(
     # sway desktop
     sway swaybg swayidle swaylock waybar xdg-desktop-portal-wlr
-    rofi rofimoji wtype dunst foot tmux flameshot
+    rofi rofimoji wtype dunst sway-notification-center foot tmux flameshot
     grim slurp swappy wl-clipboard
     autotiling dex network-manager-gnome
     playerctl brightnessctl alsa-utils upower poweralertd

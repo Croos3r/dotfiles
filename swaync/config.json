@@ -1,0 +1,66 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "overlay",
+  "cssPriority": "user",
+
+  "notification-window-width": 364,
+  "notification-window-height": 400,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "image-visibility": "when-available",
+
+  "timeout": 5,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "transition-time": 150,
+
+  "control-center-width": 400,
+  "control-center-margin-top": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-bottom": 10,
+  "fit-to-screen": true,
+  "notification-grouping": true,
+  "keyboard-shortcuts": true,
+  "hide-on-clear": true,
+  "hide-on-action": true,
+
+  "notification-visibility": {
+    "osd": {
+      "state": "transient",
+      "app-name": "^osd(-media)?$"
+    },
+    "mouse-sens": {
+      "state": "transient",
+      "summary": "^Mouse (sensitivity|acceleration)$"
+    },
+    "poweralertd-line-power": {
+      "state": "ignored",
+      "app-name": "^poweralertd$",
+      "summary": "Power status:.*\\(line power\\)"
+    },
+    "poweralertd-cleared": {
+      "state": "ignored",
+      "app-name": "^poweralertd$",
+      "body": "^Warning cleared"
+    },
+    "poweralertd-critical": {
+      "state": "enabled",
+      "override-urgency": "critical",
+      "app-name": "^poweralertd$",
+      "body": "power level critical"
+    }
+  },
+
+  "widgets": ["title", "dnd", "notifications"],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear all"
+    },
+    "dnd": { "text": "Do not disturb" }
+  }
+}

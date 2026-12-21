@@ -84,6 +84,11 @@ window#waybar {
   color: @primary;
 }
 
+/* Bell: blue when there is something in the panel */
+#custom-notification.notification {
+  color: @primary;
+}
+
 #pulseaudio.muted {
   color: @disabled;
 }

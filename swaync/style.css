@@ -1,0 +1,113 @@
+/* Catppuccin Mocha, matching waybar / rofi / foot.
+ * Loaded on top of /etc/xdg/swaync/style.css, so only the differences are here. */
+:root {
+  --noti-bg: 30, 30, 46;                       /* base */
+  --noti-bg-alpha: 0.8;                        /* popup opacity: 1 = solid */
+  --cc-bg: rgba(30, 30, 46, 0.8);              /* panel opacity */
+  --noti-border-color: #45475a;                /* surface1 */
+  --noti-bg-darker: #181825;                   /* mantle */
+  --noti-bg-hover: rgba(69, 71, 90, 0.6);      /* surface1 */
+  --noti-bg-focus: rgba(69, 71, 90, 0.4);
+  --noti-close-bg: #45475a;
+  --noti-close-bg-hover: #f38ba8;              /* red */
+  --text-color: #cdd6f4;                       /* text */
+  --text-color-disabled: #6c7086;              /* overlay0 */
+  --bg-selected: #89b4fa;                      /* blue */
+  --notification-icon-size: 32px;
+  --notification-app-icon-size: 16px;
+  --notification-group-icon-size: 20px;
+  --border: 2px solid var(--noti-border-color);
+  --border-radius: 12px;
+  --notification-shadow: none;
+  --font-size-body: 13px;
+  --font-size-summary: 13px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+/* 8px between popups, 12px from the screen edge */
+.notification-row .notification-background {
+  padding: 8px 12px 0 12px;
+}
+
+/* Border colour shows the urgency */
+.notification-row .notification-background .notification.low {
+  border-color: #45475a;
+}
+.notification-row .notification-background .notification.normal {
+  border-color: #89b4fa;
+}
+.notification-row .notification-background .notification.critical {
+  border-color: #f38ba8;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 8px 10px;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 8px;
+  margin: 0 10px 0 0;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: #bac2de; /* subtext1 */
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: #6c7086;
+  font-size: 11px;
+  font-weight: normal;
+}
+.close-button:hover {
+  color: #1e1e2e;
+}
+
+/* Volume / brightness level */
+progressbar trough,
+progressbar progress {
+  min-height: 8px;
+  border-radius: 4px;
+}
+progressbar trough {
+  background: #313244;
+}
+progressbar progress {
+  background: #89b4fa;
+}
+
+/* Panel */
+.control-center {
+  border: 2px solid #45475a;
+}
+.widget-title > label {
+  font-size: 16px;
+  font-weight: bold;
+}
+.widget-dnd label {
+  font-size: 13px;
+}
+.widget-title > button,
+.notification-row .notification-background .notification .notification-action > button {
+  background: #313244;
+  color: #cdd6f4;
+  border: none;
+  box-shadow: none;
+}
+.widget-title > button:hover,
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: #45475a;
+}
+.widget-dnd switch {
+  background: #313244;
+}
+.widget-dnd switch:checked {
+  background: #89b4fa;
+}
+.widget-dnd switch slider {
+  background: #cdd6f4;
+}
+/* Keyboard selection: follow the rounded shape */
+.notification-group,
+.notification-row {
+  border-radius: 12px;
+}

@@ -16,7 +16,7 @@ apply() {
 }
 
 notify() {
-  notify-send -t 1000 -h string:x-dunst-stack-tag:mouse-sens "$1" "$2"
+  notify-send -t 1000 -h string:x-canonical-private-synchronous:mouse-sens "$1" "$2"
 }
 
 if [ "$1" = accel ]; then
