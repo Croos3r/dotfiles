@@ -37,7 +37,8 @@
       "headphone": "󰋋",
       "default": ["󰕿", "󰖀", "󰕾"]
     },
-    "on-click": "amixer -q sset Master,0 toggle"
+    "on-click": "amixer -q sset Master,0 toggle",
+    "on-click-right": "pavucontrol"
   },
 
   "backlight": {
