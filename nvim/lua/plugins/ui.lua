@@ -1,6 +1,6 @@
 return {
-  -- Snacks: pickers, input/notifier UI, statuscolumn, scroll, indent guides,
-  -- and the GitHub pickers. Loaded eagerly so the `Snacks` global is available.
+  -- Snacks: pickers, input/notifier UI, statuscolumn, scroll and indent
+  -- guides. Loaded eagerly so the `Snacks` global is available.
   {
     "folke/snacks.nvim",
     priority = 1000,
@@ -16,11 +16,6 @@ return {
       statuscolumn = { enabled = true },
       indent = { enabled = true }, -- indent guides (replaces blink.indent)
       words = { enabled = true },
-      github = { enabled = true },
-    },
-    keys = {
-      { "<leader>gi", function() Snacks.picker.gh_issue() end, desc = "GitHub issues" },
-      { "<leader>gp", function() Snacks.picker.gh_pr() end, desc = "GitHub PRs" },
     },
   },
 

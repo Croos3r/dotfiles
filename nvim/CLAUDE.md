@@ -34,6 +34,10 @@ Per-project settings come from `.neoconf.json` (`"lspconfig.<name>"` keys). neoc
 
 conform.nvim, format-on-save enabled (1s timeout), LSP formatter as fallback when no conform formatter is mapped. Language modules only *map* filetypes → formatter names; the formatter **argument** tweaks live once in `plugins/formatting.lua` under `formatters = {}` (e.g. stylua/shfmt format to 2 spaces even though the global editor indent is tabs/width 4).
 
+## Code review
+
+`plugins/review.lua`: codediff.nvim (diff view) + review.nvim (tuicr-style local comments, `<leader>v*`). Compare against the *working tree* (`base...`) so the right pane is the real file buffer and LSP works; revision panes are virtual and never get LSP. Unchanged regions are folded (codediff compact mode); `core/review_folds.lua` opens the folds that hold a comment. GitLab MR threads live in `core/gitlab_mr.lua` (`:Mr`, `<leader>gm*`): it shells out to `glab` (its auth/host, no token config), shows threads as diagnostics in its own namespace and, in codediff panes, as boxes beside review.nvim's local comments (deleted-line threads only exist in the left pane); `<leader>gmc` lists both kinds, and is required from `core/commands.lua` so `:Mr` exists at startup. New comments/suggestions (`<leader>gmn`/`<leader>gms`) compute the diff position there and hand it to gitlab-review.nvim (Neovim 0.12+, pinned) for composing and posting.
+
 ## Conventions
 
 - Match the existing spec style: terse single-purpose files, a comment explaining *why* above non-obvious specs, `function() ... end` keys with `desc`.

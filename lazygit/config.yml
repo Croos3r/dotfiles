@@ -1,4 +1,19 @@
 customCommands:
+  - key: "R"
+    command: "nvim -c Review"
+    context: files
+    description: review uncommitted changes in neovim
+    output: terminal
+  - key: "R"
+    command: "nvim -c 'Review commits {{.SelectedCommitRange.From}}^ {{.SelectedCommitRange.To}}'"
+    context: commits
+    description: review selected commits in neovim
+    output: terminal
+  - key: "R"
+    command: "nvim -c 'Review commits {{.SelectedCommitRange.From}}^ {{.SelectedCommitRange.To}}'"
+    context: subCommits
+    description: review selected commits in neovim
+    output: terminal
   - key: "C"
     context: "files"
     description: "Create new conventional commit"

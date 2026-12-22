@@ -16,4 +16,7 @@ vim.api.nvim_create_user_command("ReloadConfig", M.reload_config, {
   desc = "Reload init.lua and lazy.nvim plugin specs",
 })
 
+-- :Mr (GitLab MR threads) is defined by its module.
+require("core.gitlab_mr")
+
 return M
