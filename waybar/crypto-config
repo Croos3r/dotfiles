@@ -19,3 +19,5 @@ icon = BNB
 
 [aleph-im]
 icon = ALEPH
+# DefiLlama has no price for coingecko:aleph-im; use the ERC-20 contract.
+id = ethereum:0x27702a26126e0b3702af63ee09ac4d1a084ef628
