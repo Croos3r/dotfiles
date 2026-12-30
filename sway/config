@@ -230,6 +230,9 @@ for_window [app_id="^nm-(applet|connection-editor)$"] floating enable
 # Sound settings (outputs, HDMI profile, per-app routing)
 for_window [app_id="^org\.pulseaudio\.pavucontrol$"] floating enable, resize set 800 600
 
+# Plex (XWayland) does not inhibit idle itself: no lock while fullscreen
+for_window [class="^Plex$"] inhibit_idle fullscreen
+
 # Workspace keys are bound by keycode (the number row: 10 = 1 … 19 = 0) so they
 # land on the same physical keys whatever the layout (AZERTY &é"'(-è_çà, or ca).
 
